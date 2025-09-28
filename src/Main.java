@@ -56,98 +56,90 @@ public class Main {
 
         System.out.println("");
 
-        Scanner PlayerTurn = new Scanner(System.in);  // Create a Scanner object
-        System.out.println("Whats your turn");
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Select an item to use (for now cards do nothing)");
+        String input;
 
         while (true) {
+            System.out.print("> ");
+            input = scanner.nextLine();
+            String command = input.toLowerCase();
 
-            //negative effects
+            switch (command) {
 
-            if (Objects.equals(PlayerTurn.nextLine(), "- 10 health")) {
-                Dealer.DealerTakeDamage(10);
+                //negative effects
 
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
+                case "- 10 health":
+                    Dealer.DealerTakeDamage(10);
 
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
-            } else if (Objects.equals(PlayerTurn.nextLine(), "- 40 health")) {
-                Dealer.DealerTakeDamage(40);
+                case "- 40 health":
+                    Dealer.DealerTakeDamage(40);
 
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
+                case "- 100 health":
+                    Dealer.DealerTakeDamage(100);
 
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-            } else if (Objects.equals(PlayerTurn.nextLine(), "- 100 health")) {
-                Dealer.DealerTakeDamage(100);
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
+                case "- quickens health drain":
+                    Dealer.DealerTakeDamage(5);
 
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-
-            } else if (Objects.equals(PlayerTurn.nextLine(), "Quickens Health Drain")) {
-                Dealer.DealerTakeDamage(5);
-
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
-
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
-
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
                 //this will be for every round instead of an instant, I'll put it in its own loop later. Only works for whoever used it, might make it both, haven't decided
 
                 //positive effects
 
-            } else if (Objects.equals(PlayerTurn.nextLine(), "+ 10 health")) {
-                Player.PlayerHeal(10);
+                case "+ 10 health":
+                    Player.PlayerHeal(10);
 
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
-            } else if (Objects.equals(PlayerTurn.nextLine(), "+ 40 health")) {
-                Player.PlayerHeal(40);
+                case "+ 40 health":
+                    Player.PlayerHeal(40);
 
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
+                case "+ 100 health":
+                    Player.PlayerHeal(100);
 
-            } else if (Objects.equals(PlayerTurn.nextLine(), "+ 100 health")) {
-                Player.PlayerHeal(100);
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
 
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                case "+ slows health drain":
+                    Player.PlayerHeal(5);
 
+                    System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
 
-            } else if (Objects.equals(PlayerTurn.nextLine(), "+ Slows Health Drain")) {
-                Player.PlayerHeal(5);
-
-                System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
-
-                System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
-
+                    System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
+                    break;
                 //same as the other Health Drain item
 
-                break;
-
-            } else {
-
-                System.out.println("Not a proper command");
-
-                System.out.println("");
-
             }
-
-            System.out.println("Your CurrentHealth " + Player.PlayerCurrentHealth);
-
-            System.out.println("Dealer Current Health " + Dealer.DealerCurrentHealth);
-
-            //health here
-            //dealer health is shown just so you know code works, won't be in final game
         }
     }
 }
