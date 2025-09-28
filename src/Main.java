@@ -25,13 +25,13 @@ public class Main {
         System.out.println("+ 40 health");
         System.out.println("+ 100 health");
 
-        System.out.println("+ Slows Health Drain");
+        System.out.println("+ slows health drain");
 
         System.out.println("- 10 health");
         System.out.println("- 40 health");
         System.out.println("- 100 health");
 
-        System.out.println("- Quickens Health Drain");
+        System.out.println("- quickens health drain");
         //items go here
         //I'll add a way for you to buy items. thet are just in your inventory for now
         //just for now you will have all items
